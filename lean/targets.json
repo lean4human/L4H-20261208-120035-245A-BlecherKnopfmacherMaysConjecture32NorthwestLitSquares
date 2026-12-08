@@ -24,6 +24,30 @@
           "value": "这一极限给出均匀抽取的有序拆分中，受西北光照亮的方格面积占比的渐近值。定理 7 给出各权重下的受光方格总数，猜想确定以总面积归一化后所得的极限常数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first column is fully lit. The filter excludes singleton grazing contacts. Positive weights make the aggregate denominator positive and n = 1 has proportion 1.",
+        "correspondence": {
+          "conclusion": "The ratio of aggregate lit squares to aggregate squares converges to 3/8 at positive natural weights.",
+          "correspondence": "The frozen Lean target models the full real boundary and its northwest rays, sums over the same compositions and their occupied squares, and indexes weight by m + 1. At positive n the denominator is n times 2^(n−1).",
+          "definitions": "Section 1 places the ordered positive parts in consecutive columns. Section 3, printed p. 161, defines a shaded square by at most one visible boundary point. Theorem 7 and equation (11), printed p. 163, count the lit squares over all original compositions of the given weight.",
+          "hypotheses": "Every ordered composition at each positive integer weight is counted once. Visibility uses northwest rays and the two-distinct-point criterion.",
+          "reviewer": "site-review-0XnFmGwsmYt4N6SYtVQe37ByJfiXplXsRsIrofk0tFA",
+          "scope": "The target is precisely the square-cell limit in Conjecture 32. The paper proves the node and column limits separately in Proposition 28 and Corollary 31.",
+          "source_statement": "Version of record, DOI 10.1007/s00010-024-01094-w. Conjecture 32, §7, printed p. 172, asserts that the proportion of cells lit by North West light in compositions of n tends to 3/8."
+        },
+        "dependencies": "The target uses only the two stated Mathlib modules. The separate verifying proof uses the official TrureTuring theorem BlecherIllumination.totalRealCells_proportion_tendsto at 6a8f937d37846efcc7c664305f7b5038f5239c57 and composes with the one-step shift of natural weights.",
+        "domains": "The ambient ray coordinates and proportion are real. Weights, column and row indices are natural numbers. The domain at each weight consists of all positive ordered compositions.",
+        "evidence": {
+          "audit_sha256": "9f08b941538569d064835493ff6d42da5fb25d26bb6b27efe208e2b12aa9d8ad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e44bf438bf8f42f9b96a81e7515980a2b50c5d37307e7718c8de9038ae982da6"
+        },
+        "nonvacuity": "A positive n always has the composition (n). Indeed compositions correspond to the subsets of its n−1 interior cuts, and each composition has n squares.",
+        "preparer": "site-publication-c01f852230cda534d78c6148e2de202a122d460a",
+        "reviewer": "site-review-0XnFmGwsmYt4N6SYtVQe37ByJfiXplXsRsIrofk0tFA",
+        "source_sha256": "595aeb87636a9c420a7b1379d1b122623181df9c362bc7746fc0c718a27552d2",
+        "target_digest": "6f70c23bfa924b81df19d8cdbcb2c4fd738de7fe86d2bc400cece5d11f5e0f63"
+      },
       "source": {
         "authors": [
           "Aubrey Blecher",
@@ -36,7 +60,7 @@
         "revision": "c01f852230cda534d78c6148e2de202a122d460a",
         "sha256": "595aeb87636a9c420a7b1379d1b122623181df9c362bc7746fc0c718a27552d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f70c23bfa924b81df19d8cdbcb2c4fd738de7fe86d2bc400cece5d11f5e0f63"
     }
   }
