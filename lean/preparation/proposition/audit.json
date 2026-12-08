@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Column zero is the first column. The default height zero outside the block list adds no squares.",
+      "clause": "ordered-compositions",
+      "conclusion": "The column geometry recovers the original composition of weight n without changing the weight.",
+      "definitions": "Mathlib Composition n represents an ordered list of positive parts summing to n. A block at index j gives column j with that many unit squares above the baseline.",
+      "dependencies": "The bargraph interpretation is in §1, printed pp. 155–157, and the square model is specified in §3, printed p. 161.",
+      "hypotheses": "Consecutive occupied columns are exactly the indices j < c.length. The positive sizes are built into Composition n.",
+      "nonvacuity": "The one-part composition (n) occurs at every positive weight.",
+      "quantifiers": "Every ordered composition of each positive integer weight is included.",
+      "scope_and_credit": "The bargraph interpretation is in §1, printed pp. 155–157, and the square model is specified in §3, printed p. 161.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tangency to a corner alone permits the ray. An oblique ray cannot travel along a horizontal or vertical seam.",
+      "clause": "northwest-visibility",
+      "conclusion": "A point is visible precisely when this ray misses all occupied square interiors.",
+      "definitions": "Northwest is decreasing horizontal coordinate and increasing vertical coordinate with equal displacement. Strict bounds express the open interior of an occupied square.",
+      "dependencies": "The northwest direction is from §1 and the shading convention is from §3. On the test composition (2,1) the second column has only a single clear corner and therefore has zero lit squares.",
+      "hypotheses": "The observer is on the boundary of the square being classified. The ray extends toward the source.",
+      "nonvacuity": "The entire west edge of any first-column square is clear since the ray immediately leaves the occupied columns.",
+      "quantifiers": "The obstruction quantifies over every occupied square and all positive real ray parameters in the given composition.",
+      "scope_and_credit": "The northwest direction is from §1 and the shading convention is from §3. On the test composition (2,1) the second column has only a single clear corner and therefore has zero lit squares.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero or one visible point leaves the square shaded. Two endpoints of an exposed visible edge suffice.",
+      "clause": "square-cell-rule",
+      "conclusion": "The existential is the complement of the §3 rule that a shaded square has at most one lit boundary point.",
+      "definitions": "Local coordinates in [0,1]² with at least one coordinate equal to 0 or 1 describe the full closed boundary. Each point is translated to its actual column and row.",
+      "dependencies": "Blecher, Knopfmacher and Mays define this square-cell convention in §3, printed p. 161. Conjecture 32 uses this statistic.",
+      "hypotheses": "The enclosing definition restricts the column and row to occupied indices. Both witnesses satisfy the same ray test.",
+      "nonvacuity": "The first-column west edge always supplies two distinct points. The lone-corner example is excluded by p ≠ q.",
+      "quantifiers": "For each occupied square the existence test ranges over two distinct points of ℝ × ℝ.",
+      "scope_and_credit": "Blecher, Knopfmacher and Mays define this square-cell convention in §3, printed p. 161. Conjecture 32 uses this statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight one there is one part with one lit square and the quotient is 1.",
+      "clause": "aggregate-proportion",
+      "conclusion": "The quotient equals the expected lit-cell fraction under the uniform distribution on compositions of that weight.",
+      "definitions": "blecherLitCellTotal counts qualifying composition–square pairs and blecherCellTotal counts all such pairs. There are 2^(n−1) ordered compositions with exactly n squares each.",
+      "dependencies": "Theorem 7 and equation (11), printed p. 163, specify the aggregate numerator at the original weight n. §7 uses 2^(n−1) as the number of compositions.",
+      "hypotheses": "n is positive in the quotient. All compositions at that weight have equal size.",
+      "nonvacuity": "The denominator is n × 2^(n−1) > 0 for every n ≥ 1.",
+      "quantifiers": "The finite sums include each composition at weight n, each occupied column, and each occupied row.",
+      "scope_and_credit": "Theorem 7 and equation (11), printed p. 163, specify the aggregate numerator at the original weight n. §7 uses 2^(n−1) as the number of compositions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 0 is weight 1. The parameter shift omits the empty composition at weight zero.",
+      "clause": "limit",
+      "conclusion": "The positive proposition asserts convergence at infinity to the real number 3/8.",
+      "definitions": "Both counts are evaluated at the same original weight and cast to real numbers before division.",
+      "dependencies": "The paper states Conjecture 32 after experimental tests in §7, printed p. 172. The later pinned TrureTuring declaration establishes this entire limit.",
+      "hypotheses": "There are no added assumptions on the number of parts or column heights.",
+      "nonvacuity": "The sequence is defined with a positive count of all squares at every index.",
+      "quantifiers": "The limit ranges over all positive natural weights, represented once each by m + 1 with m : ℕ.",
+      "scope_and_credit": "The paper states Conjecture 32 after experimental tests in §7, printed p. 172. The later pinned TrureTuring declaration establishes this entire limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e44bf438bf8f42f9b96a81e7515980a2b50c5d37307e7718c8de9038ae982da6",
+  "repository": "lean4human/L4H-20261208-120035-245A-BlecherKnopfmacherMaysConjecture32NorthwestLitSquares",
+  "reviewer_operation": "site-review-0XnFmGwsmYt4N6SYtVQe37ByJfiXplXsRsIrofk0tFA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen bilingual publication and Lean target implement the part-to-column model in §1, real boundary-point rule in §3, aggregate square count of Theorem 7, and unconditional positive-weight limit of Conjecture 32. The paper gives 2^(n−1) compositions of weight n and each contributes n squares, establishing the denominator and the uniform-average interpretation. The closed boundaries and strict open-interior obstruction preserve corner grazing. The published square-cell coefficients for weights 1 through 12 match independent enumeration with this convention. A read of the complete journal article located no other open subquestion. The same article proves the related node and column asymptotics and gives exact aggregate generating functions. The frozen target bytes match the original publication and the submitted Lean proof was checked against those frozen bytes with its fixed upstream module.",
+  "source_digest": "595aeb87636a9c420a7b1379d1b122623181df9c362bc7746fc0c718a27552d2",
+  "target_id": "proposition"
+}
