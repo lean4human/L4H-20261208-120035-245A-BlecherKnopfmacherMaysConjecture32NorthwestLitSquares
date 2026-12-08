@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, place the parts of each ordered composition of $n$ into positive integers in consecutive columns on a common baseline.",
+      "id": "ordered-compositions",
+      "lean_fragment": "def blecherColumnHeight {n : ℕ} (c : Composition n) (j : ℕ) : ℕ :=\n  c.blocks[j]?.getD 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "From a boundary point $(x,y)$, trace the ray $(x-t,y+t)$ for real $t>0$, with height increasing upward.",
+      "id": "northwest-visibility",
+      "lean_fragment": "¬ ∃ (i b : ℕ) (t : ℝ), i < c.length ∧ b < blecherColumnHeight c i ∧ 0 < t ∧\n    (i : ℝ) < x - t ∧ x - t < (i : ℝ) + 1 ∧\n    (b : ℝ) < y + t ∧ y + t < (b : ℝ) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A square is lit if at least two distinct real points on its boundary are visible from the northwest.",
+      "id": "square-cell-rule",
+      "lean_fragment": "∃ p q : ℝ × ℝ, p ≠ q ∧\n      blecherVisibleBoundaryPoint c j b p ∧ blecherVisibleBoundaryPoint c j b q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G_n$ count the lit squares over all these compositions, and let $T_n=n\\,2^{n-1}$ count all squares over the same compositions.",
+      "id": "aggregate-proportion",
+      "lean_fragment": "exact ∑ c : Composition n, ∑ j ∈ Finset.range c.length,\n    ((Finset.range (blecherColumnHeight c j)).filter (blecherLitCell c j)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\lim_{n\\to\\infty}G_n/T_n=3/8$.",
+      "id": "limit",
+      "lean_fragment": "Tendsto (fun m : ℕ => (blecherLitCellTotal (m + 1) : ℝ) / (blecherCellTotal (m + 1) : ℝ))\n    atTop (𝓝 (3 / 8 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c01f852230cda534d78c6148e2de202a122d460a",
+  "reading": {
+    "en": {
+      "contribution": "Theorem 7 gives the generating function for aggregate lit-square counts. Conjecture 32 predicts a limiting fraction of 3/8 for the unit squares classified as lit by the boundary-point rule.",
+      "credit": "Aubrey Blecher, Arnold Knopfmacher and Michael Mays present Conjecture 32 in Casting light on integer compositions, Aequationes Mathematicae 99 (2025), p. 172, first published online on 21 June 2024. The article credits Michael Mays with suggesting the underlying problem and with the program and figures. The later full Lean proof is recorded in TrureTuring.",
+      "motivation": "The authors represented integer compositions as bargraphs and used random compositions of large weight to conjecture the limiting northwest-lit square fraction.",
+      "statement": "For each positive integer $n$, place the parts of each ordered composition of $n$ into positive integers in consecutive columns on a common baseline. A part of size $h$ gives a column of $h$ stacked unit squares. A square is lit if at least two distinct real points on its boundary are visible from the northwest. Let $G_n$ count the lit squares over all these compositions, and let $T_n=n\\,2^{n-1}$ count all squares over the same compositions. Prove that $\\lim_{n\\to\\infty}G_n/T_n=3/8$. Equivalently, the expected lit fraction in a uniformly chosen composition of $n$ tends to $3/8$.",
+      "title": "Blecher, Knopfmacher and Mays’s Conjecture 32 on northwest illumination of integer compositions"
+    },
+    "zh": {
+      "contribution": "定理 7 给出受光方格总数的生成函数。猜想 32 断言，按边界点规则统计的受光单位方格比例趋于 3/8。",
+      "credit": "Aubrey Blecher、Arnold Knopfmacher 与 Michael Mays 在《Casting light on integer compositions》期刊版第 172 页提出猜想 32。论文于 2024 年 6 月 21 日首次在线发布，收入 2025 年卷。作者贡献声明记载 Michael Mays 提议了基础问题并编写程序和绘制图示。后来的完整 Lean 证明见 TrureTuring。",
+      "motivation": "作者将整数有序拆分表示为柱形图，并通过对大权重拆分进行随机试验提出西北向受光方格比例的极限猜想。",
+      "statement": "对每个正整数 $n$，将 $n$ 的每个正整数有序拆分的各部分依次排成共用一条底线的列。大小为 $h$ 的部分对应一列竖直堆叠的 $h$ 个单位方格。如果一个方格的边界上至少有两个不同的实坐标点从西北方向可见，该方格就被照亮。记所有这些拆分中被照亮的方格总数为 $G_n$，方格总数为 $T_n=n\\,2^{n-1}$。证明 $\\lim_{n\\to\\infty}G_n/T_n=3/8$。等价地，从 $n$ 的所有有序拆分中等概率抽取一个拆分，其被照亮方格的比例的期望趋于 $3/8$。",
+      "title": "Blecher、Knopfmacher 与 Mays 关于整数有序拆分中西北光照方格的猜想 32"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-120035-245A-BlecherKnopfmacherMaysConjecture32NorthwestLitSquares",
+  "review_scope": {
+    "boundary_cases": "The first column is fully lit. The filter excludes singleton grazing contacts. Positive weights make the aggregate denominator positive and n = 1 has proportion 1.",
+    "correspondence": {
+      "conclusion": "The ratio of aggregate lit squares to aggregate squares converges to 3/8 at positive natural weights.",
+      "correspondence": "The frozen Lean target models the full real boundary and its northwest rays, sums over the same compositions and their occupied squares, and indexes weight by m + 1. At positive n the denominator is n times 2^(n−1).",
+      "definitions": "Section 1 places the ordered positive parts in consecutive columns. Section 3, printed p. 161, defines a shaded square by at most one visible boundary point. Theorem 7 and equation (11), printed p. 163, count the lit squares over all original compositions of the given weight.",
+      "hypotheses": "Every ordered composition at each positive integer weight is counted once. Visibility uses northwest rays and the two-distinct-point criterion.",
+      "reviewer": "site-review-0XnFmGwsmYt4N6SYtVQe37ByJfiXplXsRsIrofk0tFA",
+      "scope": "The target is precisely the square-cell limit in Conjecture 32. The paper proves the node and column limits separately in Proposition 28 and Corollary 31.",
+      "source_statement": "Version of record, DOI 10.1007/s00010-024-01094-w. Conjecture 32, §7, printed p. 172, asserts that the proportion of cells lit by North West light in compositions of n tends to 3/8."
+    },
+    "dependencies": "The target uses only the two stated Mathlib modules. The separate verifying proof uses the official TrureTuring theorem BlecherIllumination.totalRealCells_proportion_tendsto at 6a8f937d37846efcc7c664305f7b5038f5239c57 and composes with the one-step shift of natural weights.",
+    "domains": "The ambient ray coordinates and proportion are real. Weights, column and row indices are natural numbers. The domain at each weight consists of all positive ordered compositions.",
+    "nonvacuity": "A positive n always has the composition (n). Indeed compositions correspond to the subsets of its n−1 interior cuts, and each composition has n squares.",
+    "preparer": "site-publication-c01f852230cda534d78c6148e2de202a122d460a",
+    "reviewer": "site-review-0XnFmGwsmYt4N6SYtVQe37ByJfiXplXsRsIrofk0tFA",
+    "source_sha256": "595aeb87636a9c420a7b1379d1b122623181df9c362bc7746fc0c718a27552d2",
+    "target_digest": "6f70c23bfa924b81df19d8cdbcb2c4fd738de7fe86d2bc400cece5d11f5e0f63"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aubrey Blecher",
+      "Arnold Knopfmacher",
+      "Michael Mays"
+    ],
+    "locator": "Conjecture 32, §7, p. 172. The square-cell rule is in §3, p. 161. Theorem 7 and equation (11), p. 163, specify the aggregate lit-square count.",
+    "path": "README.md",
+    "prior_credit": "Blecher, Knopfmacher and Mays proposed the limit in Conjecture 32 and gave the lit-square generating function in Theorem 7. TrureTuring proved the real-ray square-cell conjecture in BlecherIllumination.totalRealCells_proportion_tendsto at commit 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+    "revision": "c01f852230cda534d78c6148e2de202a122d460a",
+    "sha256": "595aeb87636a9c420a7b1379d1b122623181df9c362bc7746fc0c718a27552d2"
+  },
+  "source_digest": "595aeb87636a9c420a7b1379d1b122623181df9c362bc7746fc0c718a27552d2",
+  "sources": {
+    "README.md": {
+      "sha256": "595aeb87636a9c420a7b1379d1b122623181df9c362bc7746fc0c718a27552d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Composition\nimport Mathlib.Topology.Instances.Real.Lemmas\n\nopen Filter\nopen scoped BigOperators Topology\n\n/-- A zero-based column has the height of the corresponding positive part. -/\ndef blecherColumnHeight {n : ℕ} (c : Composition n) (j : ℕ) : ℕ :=\n  c.blocks[j]?.getD 0\n\n/-- A ray toward the northwest is clear if it misses every occupied square's interior. -/\ndef blecherNwVisible {n : ℕ} (c : Composition n) (x y : ℝ) : Prop :=\n  ¬ ∃ (i b : ℕ) (t : ℝ), i < c.length ∧ b < blecherColumnHeight c i ∧ 0 < t ∧\n    (i : ℝ) < x - t ∧ x - t < (i : ℝ) + 1 ∧\n    (b : ℝ) < y + t ∧ y + t < (b : ℝ) + 1\n\n/-- A visible boundary point in coordinates relative to the cell's lower left corner. -/\ndef blecherVisibleBoundaryPoint {n : ℕ} (c : Composition n) (j b : ℕ)\n    (p : ℝ × ℝ) : Prop :=\n  0 ≤ p.1 ∧ p.1 ≤ 1 ∧ 0 ≤ p.2 ∧ p.2 ≤ 1 ∧\n    (p.1 = 0 ∨ p.1 = 1 ∨ p.2 = 0 ∨ p.2 = 1) ∧\n    blecherNwVisible c ((j : ℝ) + p.1) ((b : ℝ) + p.2)\n\n/-- An occupied cell is lit if two distinct real points of its boundary are visible. -/\ndef blecherLitCell {n : ℕ} (c : Composition n) (j b : ℕ) : Prop :=\n  j < c.length ∧ b < blecherColumnHeight c j ∧\n    ∃ p q : ℝ × ℝ, p ≠ q ∧\n      blecherVisibleBoundaryPoint c j b p ∧ blecherVisibleBoundaryPoint c j b q\n\n/-- Count lit composition–cell pairs, with each ordered composition counted once. -/\nnoncomputable def blecherLitCellTotal (n : ℕ) : ℕ := by\n  classical\n  exact ∑ c : Composition n, ∑ j ∈ Finset.range c.length,\n    ((Finset.range (blecherColumnHeight c j)).filter (blecherLitCell c j)).card\n\n/-- Count all composition–cell pairs at the given weight. -/\nnoncomputable def blecherCellTotal (n : ℕ) : ℕ :=\n  ∑ c : Composition n, ∑ j ∈ Finset.range c.length,\n    (Finset.range (blecherColumnHeight c j)).card\n\n/-- Conjecture 32, indexed by positive weights through `n = m + 1`. -/\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun m : ℕ => (blecherLitCellTotal (m + 1) : ℝ) / (blecherCellTotal (m + 1) : ℝ))\n    atTop (𝓝 (3 / 8 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "6f70c23bfa924b81df19d8cdbcb2c4fd738de7fe86d2bc400cece5d11f5e0f63"
+  },
+  "target_id": "proposition"
+}
