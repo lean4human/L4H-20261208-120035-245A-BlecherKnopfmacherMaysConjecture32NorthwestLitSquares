@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-120035-245A-BlecherKnopfmacherMaysConjecture32NorthwestLitSquares",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, place the parts of each ordered composition of $n$ into positive integers in consecutive columns on a common baseline. A part of size $h$ gives a column of $h$ stacked unit squares. A square is lit if at least two distinct real points on its boundary are visible from the northwest. Let $G_n$ count the lit squares over all these compositions, and let $T_n=n\\,2^{n-1}$ count all squares over the same compositions. Prove that $\\lim_{n\\to\\infty}G_n/T_n=3/8$. Equivalently, the expected lit fraction in a uniformly chosen composition of $n$ tends to $3/8$.",
+          "title": "Blecher, Knopfmacher and Mays’s Conjecture 32 on northwest illumination of integer compositions",
+          "value": "The limit gives the asymptotic fraction of square area illuminated by northwest light in a uniformly sampled composition. Theorem 7 gives exact aggregate counts by weight, and the conjecture identifies the constant obtained after normalization by the total area."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，将 $n$ 的每个正整数有序拆分的各部分依次排成共用一条底线的列。大小为 $h$ 的部分对应一列竖直堆叠的 $h$ 个单位方格。如果一个方格的边界上至少有两个不同的实坐标点从西北方向可见，该方格就被照亮。记所有这些拆分中被照亮的方格总数为 $G_n$，方格总数为 $T_n=n\\,2^{n-1}$。证明 $\\lim_{n\\to\\infty}G_n/T_n=3/8$。等价地，从 $n$ 的所有有序拆分中等概率抽取一个拆分，其被照亮方格的比例的期望趋于 $3/8$。",
+          "title": "Blecher、Knopfmacher 与 Mays 关于整数有序拆分中西北光照方格的猜想 32",
+          "value": "这一极限给出均匀抽取的有序拆分中，受西北光照亮的方格面积占比的渐近值。定理 7 给出各权重下的受光方格总数，猜想确定以总面积归一化后所得的极限常数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aubrey Blecher",
+          "Arnold Knopfmacher",
+          "Michael Mays"
+        ],
+        "locator": "Conjecture 32, §7, p. 172. The square-cell rule is in §3, p. 161. Theorem 7 and equation (11), p. 163, specify the aggregate lit-square count.",
+        "path": "README.md",
+        "prior_credit": "Blecher, Knopfmacher and Mays proposed the limit in Conjecture 32 and gave the lit-square generating function in Theorem 7. TrureTuring proved the real-ray square-cell conjecture in BlecherIllumination.totalRealCells_proportion_tendsto at commit 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+        "revision": "c01f852230cda534d78c6148e2de202a122d460a",
+        "sha256": "595aeb87636a9c420a7b1379d1b122623181df9c362bc7746fc0c718a27552d2"
+      },
+      "state": "preparing",
+      "target_digest": "6f70c23bfa924b81df19d8cdbcb2c4fd738de7fe86d2bc400cece5d11f5e0f63"
+    }
+  }
 }
